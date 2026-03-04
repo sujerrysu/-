@@ -6,6 +6,11 @@ export interface StockAnalysis {
   companyName: string;
   ticker: string;
   overview: string;
+  financials: {
+    performance: string;
+    growthTrend: string;
+    futureDrivers: string;
+  };
   currentPrice: string;
   trendPrediction: {
     direction: '看涨' | '看跌' | '震荡';
@@ -38,6 +43,11 @@ JSON 必须严格遵循以下结构，并且**所有内容必须是中文**：
   "companyName": "公司全称",
   "ticker": "股票代码",
   "overview": "简短的公司概况",
+  "financials": {
+    "performance": "近期财务业绩表现摘要（如营收、利润、财报亮点等）",
+    "growthTrend": "当前的业务增长或衰退趋势分析",
+    "futureDrivers": "未来的核心增长点或潜在催化剂"
+  },
   "currentPrice": "最新大致价格（如果有），否则填 '暂无数据'",
   "trendPrediction": {
     "direction": "看涨" | "看跌" | "震荡",

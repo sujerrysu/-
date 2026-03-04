@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Search, TrendingUp, TrendingDown, Minus, Activity, Newspaper, Building2, AlertCircle, Loader2, ExternalLink, Plus, Zap } from 'lucide-react';
+import { Search, TrendingUp, TrendingDown, Minus, Activity, Newspaper, Building2, AlertCircle, Loader2, ExternalLink, Plus, Zap, PieChart, Rocket } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { analyzeStock, StockAnalysis } from './services/gemini';
 import { BarChart, Bar, ResponsiveContainer, YAxis, Tooltip, XAxis, CartesianGrid } from 'recharts';
@@ -330,6 +330,45 @@ export default function App() {
                     <p className="text-sm opacity-90 leading-relaxed">
                       {data.trendPrediction.reasoning}
                     </p>
+                  </div>
+                </div>
+
+                {/* Financials & Growth Card */}
+                <div className="bg-neutral-900/40 border border-neutral-800 rounded-3xl p-6 backdrop-blur-md">
+                  <h3 className="text-sm font-semibold text-neutral-400 uppercase tracking-wider mb-6 flex items-center gap-2">
+                    <PieChart className="w-4 h-4" />
+                    业绩与增长分析
+                  </h3>
+                  <div className="space-y-5">
+                    <div>
+                      <div className="flex items-center gap-2 text-sm font-medium text-emerald-400 mb-1.5">
+                        <Activity className="w-4 h-4" />
+                        近期业绩表现
+                      </div>
+                      <p className="text-neutral-300 text-sm leading-relaxed">
+                        {data.financials?.performance || '暂无详细业绩数据'}
+                      </p>
+                    </div>
+                    <div className="w-full h-px bg-neutral-800/50"></div>
+                    <div>
+                      <div className="flex items-center gap-2 text-sm font-medium text-blue-400 mb-1.5">
+                        <TrendingUp className="w-4 h-4" />
+                        业务增长趋势
+                      </div>
+                      <p className="text-neutral-300 text-sm leading-relaxed">
+                        {data.financials?.growthTrend || '暂无增长趋势数据'}
+                      </p>
+                    </div>
+                    <div className="w-full h-px bg-neutral-800/50"></div>
+                    <div>
+                      <div className="flex items-center gap-2 text-sm font-medium text-purple-400 mb-1.5">
+                        <Rocket className="w-4 h-4" />
+                        未来核心增长点
+                      </div>
+                      <p className="text-neutral-300 text-sm leading-relaxed">
+                        {data.financials?.futureDrivers || '暂无未来增长点数据'}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
