@@ -1,0 +1,5 @@
+{
+  "name": "AI股票分析",
+  "description": "Real-time stock news, related companies, and trend predictions using Gemini and Google Search.",
+  "requestFramePermissions": []
+}
